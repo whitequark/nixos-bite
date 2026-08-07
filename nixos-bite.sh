@@ -151,9 +151,11 @@ cat > /etc/nixos/configuration.nix <<EOF
   systemd.services.setup = rec {
     wantedBy = [ "basic.target" ];
     after = wantedBy;
+    unitConfig = {
+      ConditionPathExists = "/etc/nixos/setup.sh";
+    };
     serviceConfig = {
       Type = "oneshot";
-      ConditionPathExists = "/etc/nixos/setup.sh";
       ExecStart = "/etc/nixos/setup.sh";
       ExecStartPost = "\${pkgs.coreutils}/bin/rm /etc/nixos/setup.sh";
     };
