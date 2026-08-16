@@ -23,6 +23,8 @@ SNIP
 
 printf "[^,…,^] Starting nixos-bite...\n"
 
+[[ -z "$NIX_KERNEL_CONSOLE" ]] && NIX_KERNEL_CONSOLE="false"
+[[ -z "$NIX_KERNEL_PARAMS" ]] && NIX_KERNEL_PARAMS=""
 [[ -z "$NIX_DNS" ]] && NIX_DNS="2620:fe::10 9.9.9.10"
 [[ -z "$NIX_CHANNEL" ]] && NIX_CHANNEL="nixos-26.05"
 [[ -z "$NIX_STATE_VERSION" ]] && NIX_STATE_VERSION="$(echo $NIX_CHANNEL | sed -r 's/[a-z-]+([0-9.]+)/\1/')"
@@ -61,6 +63,18 @@ if [[ -d /sys/firmware/efi ]]; then
 else
   grubdev=$(echo "$rootfsdev" | sed -r 's|p?[0-9]+$||')
   bootldr="boot.loader.grub.device = \"$grubdev\";"
+fi
+
+case ${NIX_KERNEL_CONSOLE-} in
+  true)  NIX_KERNEL_PARAMS="${NIX_KERNEL_PARAMS} console=ttyS0" ;;
+  false) : ;;
+  *)     : ;;
+esac
+
+if [[ -z "$NIX_KERNEL_PARAMS" ]]; then
+  bootkparams=""
+else
+  bootkparams="boot.kernelParams = [ ${NIX_KERNEL_PARAMS} ];"
 fi
 
 minram=4096 # MiB
@@ -118,6 +132,7 @@ cat > /etc/nixos/configuration.nix <<EOF
   # Hardware
   fileSystems."/" = { device = "$rootfsdev"; fsType = "$rootfstype"; };
   $bootldr
+  $bootkparams
   boot.loader.timeout = 30;
   boot.initrd.availableKernelModules = [ "ata_piix" "uhci_hcd" "xen_blkfront" ];
   boot.initrd.kernelModules = [ "nvme" ];

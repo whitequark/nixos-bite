@@ -63,6 +63,7 @@ While _nixos-bite_ isn't tied to a specific provider, differences in environment
 | 2026-06-03 | [Datalix]  | Ryzen Small, BIOS                | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
 | 2026-06-07 | [IONOS]    | VPS XS (1-1-10)                  | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
 | 2026-07-11 | [Contabo]  | Cloud VPS 10 SSD, IPv4           | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
+| 2026-08-07 | [Scaleway] | STARDUST1-S, 1GB/10GB, IPv6 Only | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
 
 If you tried _nixos-bite_ and found it to either succeed or fail on a configuration not listed above, please submit a pull request updating the compatibility table.
 
@@ -85,6 +86,8 @@ _nixos-bite_ does not require configuration to do its job: the script examines t
   * The `NIX_CHANNEL` environment variable configures the nixpkgs release channel. Default: `nixos-26.05`.
   * The `NIX_STATE_VERSION` environment variable configures the `system.stateVersion` attribute. Default: extracted from `NIX_CHANNEL` value.
   * The `NIX_SETUP` environment variable accepts a path to an executable (typically, a shell script) that is copied to the installed system and executed once after the first boot. Default: prints a greeting to `tty1`.
+  * The `NIX_KERNEL_PARAMS` environment variable configures additional parameters passed to the kernel by the bootloader. Space-separated. Example: `NIX_KERNEL_PARAMS="debug loglevel=7 vt.global_cursor_default=1"`. Default: `""` (_empty_).
+  * The `NIX_KERNEL_CONSOLE` environment variable enables kernel output on the serial console. When set exactly to `"true"`, this is equivalent to appending `console=ttyS0` to `NIX_KERNEL_PARAMS`. Any other value leaves `NIX_KERNEL_PARAMS` untouched. Default: `"false"`.
 
 
 ## Scope
