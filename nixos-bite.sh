@@ -378,7 +378,7 @@ printf "[^,…,^] Cleaning up...\n"
 # place bootloader files into /boot partition only on EFI systems
 if [[ -n "$bootfsdev" ]]; then
   printf "  -> Cleaning boot filesystem\n"
-  umount $bootfsdev
+  umount -l $bootfsdev
   rm -fr /boot/*
   if [[ -d /sys/firmware/efi ]]; then
     printf "  -> Cleaning EFI boot files\n"

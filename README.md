@@ -64,6 +64,7 @@ While _nixos-bite_ isn't tied to a specific provider, differences in environment
 | 2026-06-07 | [IONOS]    | VPS XS (1-1-10)                  | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
 | 2026-07-11 | [Contabo]  | Cloud VPS 10 SSD, IPv4           | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
 | 2026-08-07 | [Scaleway] | STARDUST1-S, 1GB/10GB, IPv6 Only | Debian 13 (trixie) | NixOS 26.05 | ✅                  |
+| 2026-08-20 | [RamNode]  | Lite KVM 2GB, IPv6 Only          | Ubuntu 26.04       | NixOS 26.05 | ✅                  |
 
 If you tried _nixos-bite_ and found it to either succeed or fail on a configuration not listed above, please submit a pull request updating the compatibility table.
 
@@ -76,6 +77,7 @@ If you tried _nixos-bite_ and found it to either succeed or fail on a configurat
 [GCP]: https://cloud.google.com/
 [IONOS]: https://www.ionos.com
 [Scaleway]: https://www.scaleway.com/
+[RamNode]: https://www.ramnode.com/
 
 
 ## Options
