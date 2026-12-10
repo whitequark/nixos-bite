@@ -1,0 +1,4 @@
+USE OF LARGE LANGUAGE MODELS / "GENERATIVE AI" TOOLS
+
+Contributions created using large language models or "generative AI" tools are
+not accepted.
