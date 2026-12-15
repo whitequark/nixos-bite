@@ -110,16 +110,16 @@ route=""
 dns="$(sed -z -r 's,([0-9a-f:]+|[0-9.]+),"\1",g' <<<"${NIX_DNS}")"
 printf "  -> dns: '%s'\n" "$dns"
 
-printf "[^,…,^] Gathering SSH keys...\n"
-sshkeys=$(awk '/^[[:space:]]*($|#)/ { next } { print "\""$0"\"" }' < /root/.ssh/authorized_keys)
-
 rm /etc/resolv.conf
 printf "[^,…,^] Configuring DNS resolver\n"
 echo $dns | sed -r 's|"([^"]+?)"\s*|nameserver \1\n|g' > /etc/resolv.conf
 
-printf "[^,…,^] Writing 'configuration.nix' to disk...\n"
 mkdir -p /etc/nixos
 
+printf "[^,…,^] Gathering SSH keys...\n"
+cp /root/.ssh/authorized_keys /etc/nixos/root_authorized_keys
+
+printf "[^,…,^] Writing 'configuration.nix' to disk...\n"
 cat > /etc/nixos/configuration.nix <<EOF
 { pkgs, modulesPath, ... }: {
   imports = [
@@ -159,7 +159,7 @@ cat > /etc/nixos/configuration.nix <<EOF
 
   # SSH
   services.openssh.enable = true;
-  users.users.root.openssh.authorizedKeys.keys = [ $sshkeys ];
+  users.users.root.openssh.authorizedKeys.keyFiles = [ ./root_authorized_keys ];
 
   # Setup
   boot.initrd.systemd.lustrate.enable = true; # From ./lustrate.nix
