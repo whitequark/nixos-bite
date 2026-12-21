@@ -17,7 +17,7 @@ set -eo pipefail
 #cloud-config
 runcmd:
 - 'sleep 30s' # wait for network
-- 'curl https://codeberg.org/whitequark/nixos-bite/raw/branch/main/nixos-bite.sh | bash -s reboot'
+- 'curl --fail https://codeberg.org/whitequark/nixos-bite/raw/branch/main/nixos-bite.sh | bash -s reboot'
 SNIP
 
 # this script is `fanfiction' of https://github.com/elitak/nixos-infect: it is inspired by and
