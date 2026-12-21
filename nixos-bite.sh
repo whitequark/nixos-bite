@@ -1,4 +1,8 @@
 #! /usr/bin/env bash
+
+# truncation protection, matches closing brace at end of script
+{
+
 set -eo pipefail
 
 # nixos-bite: a script for automatically converting a Linux VPS into a NixOS VPS;
@@ -401,3 +405,6 @@ else
 fi
 
 exec "$@"
+
+# truncation protection, matches opening brace at beginning of script
+}
